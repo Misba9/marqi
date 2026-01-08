@@ -24,13 +24,15 @@ const sourcesans = Source_Sans_3({ subsets: ["latin"] });
 const links = [
   { title: "main", href: "/" },
   { title: "about", href: "/about" },
-  { title: "portfolio", href: "/projects/portfolio" },
+
   {
     title: "projects",
     subLink: true,
     subTitle: [
+        { title: "portfolio", href: "/projects/portfolio" },
       { title: "associations", href: "/projects/associations" },
       { title: "coral gables", href: "/projects/coral-gables" },
+
     ],
   },
   { title: "repertoires", href: "/repertoires" },

@@ -22,10 +22,18 @@ const slides = [
 
 const Associations = () => {
   const [currentIndex, setCurrentIndex] = useState(1);
+  const [navHeight, setNavHeight] = useState(0);
   const totalSlides = 7;
   const imgTopRef = useRef(null);
   const imgBottomRef = useRef(null);
   const slideTitlesRef = useRef(null);
+
+  const measureNavHeight = useCallback(() => {
+    const nav = document.querySelector("nav");
+    if (nav) {
+      setNavHeight(nav.getBoundingClientRect().height);
+    }
+  }, []);
 
   const updateActiveSlide = useCallback(() => {
     const titles = slideTitlesRef.current?.querySelectorAll(".title");
@@ -103,14 +111,25 @@ const Associations = () => {
     updateActiveSlide();
   }, []);
 
+  useEffect(() => {
+    measureNavHeight();
+    window.addEventListener("resize", measureNavHeight);
+    return () => window.removeEventListener("resize", measureNavHeight);
+  }, [measureNavHeight]);
+
+  const sliderHeight = navHeight
+    ? `calc(100vh - ${navHeight}px)`
+    : "100vh";
+
   return (
     <div
-      className={`slider ${calming.className} w-screen h-screen relative`}
+      className={`slider ${calming.className} w-screen relative`}
+      style={{ height: sliderHeight, marginTop: navHeight }}
       onClick={handleSlider}
     >
       <div
         ref={slideTitlesRef}
-        className="slide-titles absolute top-0 left-0 w-[300vw] h-screen flex pointer-events-none z-[2]"
+        className="slide-titles absolute top-0 left-0 w-[300vw] h-full flex pointer-events-none z-[2]"
       >
         {slides.map((slide, index) => (
           <div
